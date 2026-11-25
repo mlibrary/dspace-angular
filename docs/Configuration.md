@@ -62,6 +62,25 @@ Alternately you can set the following environment variables. If any of these are
   DSPACE_REST_NAMESPACE=/server
 ```
 
+## Browser performance metrics
+
+Browser performance metrics are disabled by default. To enable them, configure
+`metrics.endpoint` in an instance-specific configuration file or set
+`DSPACE_METRICS_ENDPOINT`, for example:
+
+```yaml
+metrics:
+  endpoint: /metrics
+```
+
+The browser sends POST requests to this endpoint. Configure the Kubernetes
+ingress or another reverse proxy to route the path to the metrics service; the
+Angular application does not create that route. Alternatively, use an
+HTTPS URL accessible from the browser and configure CORS on the receiving
+service for cross-origin requests. Do not use a cluster-internal hostname or
+an HTTP URL from an HTTPS page. This setting is public, so do not include
+credentials. An empty endpoint disables collection.
+
 ## Environment variable naming convention
 
 Settings can be set using the following convention for naming the environment variables:
@@ -85,4 +104,3 @@ Angulartics can be configured to work with a number of other services besides Go
 In order to start using one of these services, select it from the [Angulartics Providers page](https://angulartics.github.io/angulartics2/#providers), and follow the instructions on how to configure it.
 
 The Google Analytics script was added in [`main.browser.ts`](https://github.com/DSpace/dspace-angular/blob/ff04760f4af91ac3e7add5e7424a46cb2439e874/src/main.browser.ts#L33) instead of the `<head>` tag in `index.html` to ensure events get sent when the page is shown in a client's browser, and not when it's rendered on the universal server. Likely you'll want to do the same when adding a new service.
-
