@@ -5,6 +5,9 @@ import { NotificationAnimationsType } from '../app/shared/notifications/models/n
 
 export const environment: BuildConfig = {
   production: false,
+  metrics: {
+    endpoint: '',
+  },
 
   serverLocation: 'http://localhost:8080/server',
 
