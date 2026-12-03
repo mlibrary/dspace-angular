@@ -77,8 +77,9 @@ export class BundleDataService extends IdentifiableDataService<Bundle> implement
    *                                    {@link HALLink}s should be automatically resolved
    */
   // TODO should be implemented rest side
+  // NOTE: elementsPerPage must stay in sync with the backend REST API's maximum page size
   findByItemAndName(item: Item, bundleName: string, useCachedVersionIfAvailable = true, reRequestOnStale = true, ...linksToFollow: FollowLinkConfig<Bundle>[]): Observable<RemoteData<Bundle>> {
-    return this.findAllByItem(item, { elementsPerPage: 9999 }, useCachedVersionIfAvailable, reRequestOnStale, ...linksToFollow).pipe(
+    return this.findAllByItem(item, { elementsPerPage: 1000 }, useCachedVersionIfAvailable, reRequestOnStale, ...linksToFollow).pipe(
       map((rd: RemoteData<PaginatedList<Bundle>>) => {
         if (hasValue(rd.payload) && hasValue(rd.payload.page)) {
           const matchingBundle = rd.payload.page.find((bundle: Bundle) =>
