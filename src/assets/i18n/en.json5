@@ -2782,7 +2782,7 @@
 
   "login.form.or-divider": "or",
 
-  "login.form.oidc": "Login",
+  "login.form.oidc": "Log in to U-M",
 
   "login.form.orcid": "Log in with ORCID",
 
@@ -2790,7 +2790,7 @@
 
   "login.form.shibboleth": "Log in with Shibboleth",
 
-  "login.form.submit": "Log in",
+  "login.form.submit": "Log in to U-M",
 
   "login.title": "Login",
 
