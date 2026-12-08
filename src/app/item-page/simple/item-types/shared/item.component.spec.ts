@@ -49,6 +49,8 @@ import { buildPaginatedList } from '../../../../core/data/paginated-list.model';
 import { PageInfo } from '../../../../core/shared/page-info.model';
 import { Router } from '@angular/router';
 import { ItemComponent } from './item.component';
+import { ConfigurationDataService } from '../../../../core/data/configuration-data.service';
+import { createConfigurationDataServiceSpy } from '../../../../shared/mocks/configuration-data.service.mock';
 
 export function getIIIFSearchEnabled(enabled: boolean): MetadataValue {
   return Object.assign(new MetadataValue(), {
@@ -111,6 +113,7 @@ export function getItemPageFieldsTest(mockItem: Item, component) {
         ],
         declarations: [component, GenericItemPageFieldComponent, TruncatePipe],
         providers: [
+          { provide: ConfigurationDataService, useValue: createConfigurationDataServiceSpy() },
           { provide: ItemDataService, useValue: {} },
           { provide: TruncatableService, useValue: {} },
           { provide: RelationshipDataService, useValue: {} },
@@ -431,6 +434,7 @@ describe('ItemComponent', () => {
         ],
         declarations: [ItemComponent, GenericItemPageFieldComponent, TruncatePipe ],
         providers: [
+          { provide: ConfigurationDataService, useValue: createConfigurationDataServiceSpy() },
           { provide: ItemDataService, useValue: {} },
           { provide: TruncatableService, useValue: {} },
           { provide: RelationshipDataService, useValue: {} },
