@@ -17,6 +17,7 @@ import { SubmissionServiceStub } from '../../../shared/testing/submission-servic
 import { SectionsServiceStub } from '../../../shared/testing/sections-service.stub';
 import { SectionDataObject } from '../models/section-data.model';
 import { mockSubmissionCollectionId, mockSubmissionId } from '../../../shared/mocks/submission.mock';
+import { AuthService } from '../../../core/auth/auth.service';
 
 const sectionState = {
   header: 'submit.progressbar.describe.stepone',
@@ -76,6 +77,7 @@ describe('SubmissionSectionContainerComponent test suite', () => {
         TestComponent,
       ], // declare the test component
       providers: [
+        { provide: AuthService, useValue: { buildAuthHeader: () => 'Bearer token' } },
         { provide: SectionsService, useValue: sectionsServiceStub },
         { provide: SubmissionService, useValue: submissionServiceStub },
         SubmissionSectionContainerComponent
@@ -116,7 +118,8 @@ describe('SubmissionSectionContainerComponent test suite', () => {
       compAsAny = comp;
       comp.submissionId = submissionId;
       comp.collectionId = collectionId;
-      comp.sectionData = sectionObject;
+      // UM Change: status icons are shown only for identifiers/license sections
+      comp.sectionData = Object.assign({}, sectionObject, { id: 'license' });
 
       spyOn(comp, 'getSectionContent');
       fixture.detectChanges();
@@ -151,7 +154,7 @@ describe('SubmissionSectionContainerComponent test suite', () => {
 
       expect(mockEvent.preventDefault).toHaveBeenCalled();
       expect(mockEvent.stopPropagation).toHaveBeenCalled();
-      expect(comp.sectionRef.removeSection).toHaveBeenCalledWith(submissionId, 'traditionalpageone');
+      expect(comp.sectionRef.removeSection).toHaveBeenCalledWith(submissionId, 'license');
     });
 
     it('should display generic section errors div', () => {

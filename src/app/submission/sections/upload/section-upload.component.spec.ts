@@ -39,6 +39,8 @@ import { getMockSectionUploadService } from '../../../shared/mocks/section-uploa
 import { SubmissionUploadsModel } from '../../../core/config/models/config-submission-uploads.model';
 import { buildPaginatedList } from '../../../core/data/paginated-list.model';
 import { PageInfo } from '../../../core/shared/page-info.model';
+import { AuthService } from '../../../core/auth/auth.service';
+import { HALEndpointService } from '../../../core/shared/hal-endpoint.service';
 
 function getMockSubmissionUploadsConfigService(): SubmissionFormsConfigDataService {
   return jasmine.createSpyObj('SubmissionUploadsConfigService', {
@@ -173,6 +175,8 @@ describe('SubmissionSectionUploadComponent test suite', () => {
         TestComponent
       ],
       providers: [
+        { provide: HALEndpointService, useValue: { getEndpoint: () => observableOf('http://rest/submission/workspaceitems') } },
+        { provide: AuthService, useValue: { buildAuthHeader: () => 'Bearer token' } },
         { provide: CollectionDataService, useValue: collectionDataService },
         { provide: GroupDataService, useValue: groupService },
         { provide: ResourcePolicyDataService, useValue: resourcePolicyService },
