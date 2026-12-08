@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ChangeDetectionStrategy, NO_ERRORS_SCHEMA } from '@angular/core';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
 
 import { of as observableOf } from 'rxjs';
@@ -17,6 +18,7 @@ let fixture: ComponentFixture<ItemListPreviewComponent>;
 
 const mockItemWithAuthorAndDate: Item = Object.assign(new Item(), {
   bundles: observableOf({}),
+  handle: '123456789/1',
   metadata: {
     'dc.contributor.author': [
       {
@@ -34,6 +36,7 @@ const mockItemWithAuthorAndDate: Item = Object.assign(new Item(), {
 });
 const mockItemWithoutAuthorAndDate: Item = Object.assign(new Item(), {
   bundles: observableOf({}),
+  handle: '123456789/1',
   metadata: {
     'dc.title': [
       {
@@ -51,6 +54,7 @@ const mockItemWithoutAuthorAndDate: Item = Object.assign(new Item(), {
 });
 const mockItemWithEntityType: Item = Object.assign(new Item(), {
   bundles: observableOf({}),
+  handle: '123456789/1',
   metadata: {
     'dc.title': [
       {
@@ -89,7 +93,8 @@ describe('ItemListPreviewComponent', () => {
             useClass: TranslateLoaderMock
           }
         }),
-        NoopAnimationsModule
+        NoopAnimationsModule,
+        HttpClientTestingModule
       ],
       declarations: [ItemListPreviewComponent, TruncatePipe],
       providers: [
@@ -118,8 +123,8 @@ describe('ItemListPreviewComponent', () => {
       component.item = mockItemWithAuthorAndDate;
       fixture.detectChanges();
     });
-    it('should add the ds-thumbnail element', () => {
-      const thumbnail = fixture.debugElement.query(By.css('ds-thumbnail'));
+    it('should add the thumbnail column', () => {
+      const thumbnail = fixture.debugElement.query(By.css('div.col-3'));
       expect(thumbnail).toBeTruthy();
     });
   });
@@ -166,9 +171,9 @@ describe('ItemListPreviewComponent', () => {
       fixture.detectChanges();
     });
 
-    it('should show the issuedate empty placeholder', () => {
+    it('should not show the issuedate span when there is no author', () => {
       const dateField = fixture.debugElement.query(By.css('span.item-list-date'));
-      expect(dateField).not.toBeNull();
+      expect(dateField).toBeNull();
     });
   });
 
@@ -195,7 +200,8 @@ describe('ItemListPreviewComponent', () => {
             useClass: TranslateLoaderMock
           }
         }),
-        NoopAnimationsModule
+        NoopAnimationsModule,
+        HttpClientTestingModule
       ],
       declarations: [ItemListPreviewComponent, TruncatePipe],
       providers: [
@@ -223,8 +229,8 @@ describe('ItemListPreviewComponent', () => {
       component.item = mockItemWithAuthorAndDate;
       fixture.detectChanges();
     });
-    it('should add the ds-thumbnail element', () => {
-      const thumbnail = fixture.debugElement.query(By.css('ds-thumbnail'));
+    it('should not add the thumbnail column', () => {
+      const thumbnail = fixture.debugElement.query(By.css('div.col-3'));
       expect(thumbnail).toBeFalsy();
     });
   });
