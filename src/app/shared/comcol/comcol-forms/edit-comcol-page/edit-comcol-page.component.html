@@ -6,7 +6,7 @@
       <div class="d-flex justify-content-between align-items-center mt-2">
         <!-- Checkbox for subscribing to collection statistics -->
         <div>
-          <span *ngIf="(dsoRD$ | async)?.payload.uuid as coll_uuid">
+          <span *ngIf="(dsoRD$ | async)?.payload?.uuid as coll_uuid">
             <div *ngIf="this.type === 'collection'">
               <div class="ds-form-item row">
                 <div class="control-group col-sm-12">
@@ -26,7 +26,7 @@
         <!-- Delete button -->
         <div class="mt-n10"> <!-- Adjust this margin as needed -->
           <a class="btn btn-danger"
-             [routerLink]="((type === 'community') ? '/communities/' : '/collections/') + (dsoRD$ | async)?.payload.uuid + '/delete'">
+             [routerLink]="((type === 'community') ? '/communities/' : '/collections/') + (dsoRD$ | async)?.payload?.uuid + '/delete'">
             <i class="fas fa-trash"></i> {{type + '.edit.delete' | translate}}</a>
         </div>
       </div>
