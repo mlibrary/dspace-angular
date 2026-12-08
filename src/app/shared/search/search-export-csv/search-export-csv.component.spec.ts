@@ -170,13 +170,8 @@ describe('SearchExportCsvComponent', () => {
     beforeEach(() => {
       initBeforeEach();
     });
-    it('should trigger the export function', () => {
-      spyOn(component, 'export');
-
-      const debugElement = fixture.debugElement.query(By.css('button.export-button'));
-      debugElement.triggerEventHandler('click', null);
-
-      expect(component.export).toHaveBeenCalled();
+    it('should not render the export button (disabled in UM template)', () => {
+      expect(fixture.debugElement.query(By.css('button.export-button'))).toBeNull();
     });
   });
 });

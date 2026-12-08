@@ -150,11 +150,11 @@ export abstract class BaseItemDataService extends IdentifiableDataService<Item> 
    * @param withdrawn
    */
 
-//////  
+//////
   public setWithDrawn(item: Item, withdrawn: boolean, reason: string): Observable<RemoteData<Item>> {
 
     const patchOperation = {
-      op: 'replace', path: '/withdrawn', value: withdrawn, reason: reason      
+      op: 'replace', path: '/withdrawn', value: withdrawn, reason: reason
     } as Operation;
     this.requestService.removeByHrefSubstring('/discover');
 

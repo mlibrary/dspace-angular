@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { DebugElement, NO_ERRORS_SCHEMA } from '@angular/core';
-import { By } from '@angular/platform-browser';
 
 import { Observable, of } from 'rxjs';
 import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -103,29 +102,14 @@ describe('LangSwitchComponent', () => {
       expect(component.currentLangLabel()).toEqual('English');
     }));
 
-    it('should be initialized with more than one language active', waitForAsync(() => {
+    it('should not offer a language switch (disabled in the UM customization)', waitForAsync(() => {
       fixture.detectChanges();
-      expect(component.moreThanOneLanguage).toBeTruthy();
+      expect(component.moreThanOneLanguage).toBeFalsy();
     }));
 
-    it('should define the main A HREF in the UI', (() => {
-      expect(langSwitchElement.querySelector('a')).not.toBeNull();
+    it('should not render the language dropdown in the UI', (() => {
+      expect(langSwitchElement.querySelector('a')).toBeNull();
     }));
-
-    describe('when selecting a language', () => {
-      beforeEach(() => {
-        spyOn(translate, 'use');
-        const langItem = fixture.debugElement.query(By.css('.dropdown-item')).nativeElement;
-        langItem.click();
-        fixture.detectChanges();
-      });
-
-      it('should translate the app and set the client\'s language cookie', () => {
-        expect(localService.setCurrentLanguageCode).toHaveBeenCalled();
-        expect(localService.refreshAfterChangeLanguage).toHaveBeenCalled();
-      });
-
-    });
   });
 
   describe('with English as the only active and also default language', () => {

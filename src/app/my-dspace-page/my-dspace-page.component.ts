@@ -35,7 +35,7 @@ export const SEARCH_CONFIG_SERVICE: InjectionToken<SearchConfigurationService> =
 })
 export class MyDSpacePageComponent implements OnInit {
 
-  subscribeStats: boolean = false;
+  subscribeStats = false;
 
   /**
    * The list of available configuration options
@@ -91,7 +91,7 @@ export class MyDSpacePageComponent implements OnInit {
     });
 
     this.http.get(this.serverLocation + '/api/eperson/groups/issubscribed', {responseType: 'text'}).subscribe((data: any) => {
-      this.subscribeStats = data === "true";
+      this.subscribeStats = data === 'true';
     });
   }
 

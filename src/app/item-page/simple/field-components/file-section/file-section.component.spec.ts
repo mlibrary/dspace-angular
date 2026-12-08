@@ -19,6 +19,9 @@ import { NotificationsService } from '../../../../shared/notifications/notificat
 import { NotificationsServiceStub } from '../../../../shared/testing/notifications-service.stub';
 import { APP_CONFIG } from 'src/config/app-config.interface';
 import { environment } from 'src/environments/environment';
+import { Item } from '../../../../core/shared/item.model';
+import { ConfigurationDataService } from '../../../../core/data/configuration-data.service';
+import { createConfigurationDataServiceSpy } from '../../../../shared/mocks/configuration-data.service.mock';
 
 describe('FileSectionComponent', () => {
   let comp: FileSectionComponent;
@@ -66,6 +69,7 @@ describe('FileSectionComponent', () => {
       }), BrowserAnimationsModule],
       declarations: [FileSectionComponent, VarDirective, FileSizePipe, MetadataFieldWrapperComponent],
       providers: [
+        { provide: ConfigurationDataService, useValue: createConfigurationDataServiceSpy() },
         { provide: BitstreamDataService, useValue: bitstreamDataService },
         { provide: NotificationsService, useValue: new NotificationsServiceStub() },
         { provide: APP_CONFIG, useValue: environment }
@@ -78,6 +82,7 @@ describe('FileSectionComponent', () => {
   beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(FileSectionComponent);
     comp = fixture.componentInstance;
+    comp.item = new Item();
     fixture.detectChanges();
   }));
 

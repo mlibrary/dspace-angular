@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { of as observableOf } from 'rxjs';
 import { Community } from '../../../../core/shared/community.model';
@@ -30,6 +31,8 @@ describe('EditComColPageComponent', () => {
 
     routerStub = {
       navigate: (commands) => commands,
+      createUrlTree: () => ({}),
+      serializeUrl: () => 'mockUrl',
       events: observableOf({}),
       url: 'mockUrl'
     };
@@ -62,7 +65,7 @@ describe('EditComColPageComponent', () => {
   beforeEach(waitForAsync(() => {
     initializeVars();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), SharedModule, CommonModule, RouterTestingModule],
+      imports: [TranslateModule.forRoot(), SharedModule, CommonModule, RouterTestingModule, HttpClientTestingModule],
       providers: [
         { provide: Router, useValue: routerStub },
         { provide: ActivatedRoute, useValue: routeStub },

@@ -79,7 +79,7 @@ export class AdminSidebarComponent extends MenuComponent implements OnInit {
       .subscribe((loggedIn: boolean) => {
         if (loggedIn) {
           this.menuService.showMenu(this.menuID);
-          this.menuService.expandMenu(this.menuID);  // Ensuring it's expanded when authenticated          
+          this.menuService.expandMenu(this.menuID);  // Ensuring it's expanded when authenticated
         }
       });
     this.menuCollapsed.pipe(first())

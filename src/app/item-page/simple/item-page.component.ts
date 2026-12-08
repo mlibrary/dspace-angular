@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, PLATFORM
 import { ActivatedRoute, Router } from '@angular/router';
 import { isPlatformServer } from '@angular/common';
 
-import { Observable, of as observableOf } from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { map, take } from 'rxjs/operators';
 
@@ -69,7 +69,7 @@ export class ItemPageComponent implements OnInit, OnDestroy {
 
   showReason: boolean;
 
-  private roleService: RoleService
+  private roleService: RoleService;
 
   /**
    * Contains a list of SignpostingLink related to the item
@@ -98,7 +98,7 @@ export class ItemPageComponent implements OnInit, OnDestroy {
       map((data) => data.dso as RemoteData<Item>),
       redirectOn4xx(this.router, this.authService)
     );
-    // This is where the item data comes from    
+    // This is where the item data comes from
     this.itemPageRoute$ = this.itemRD$.pipe(
       getAllSucceededRemoteDataPayload(),
       map((item) => getItemPageRoute(item))

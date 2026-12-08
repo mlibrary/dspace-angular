@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
 
 
 /**
@@ -11,7 +10,7 @@ import { Observable } from 'rxjs';
   template: '<h1>jose</h1>',
 })
 export class UniversalHeaderComponent {
- 
+
 
 
 }

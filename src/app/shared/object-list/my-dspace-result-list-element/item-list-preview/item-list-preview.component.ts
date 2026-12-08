@@ -1,4 +1,4 @@
-import { Component, Inject, InjectionToken, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 
 import { HttpClient} from '@angular/common/http';
 
@@ -54,9 +54,9 @@ export class ItemListPreviewComponent implements OnInit {
    */
   showThumbnails: boolean;
 
-  mothStatsCount: String;
-  mothDateStatsCount: String;
-  totalStatsCount: String;
+  mothStatsCount: string;
+  mothDateStatsCount: string;
+  totalStatsCount: string;
   context: Context;
 
   dsoTitle: string;
@@ -64,7 +64,7 @@ export class ItemListPreviewComponent implements OnInit {
   private serverLocation = environment.serverLocation;
 
   constructor(
-    private http: HttpClient,    
+    private http: HttpClient,
     @Inject(APP_CONFIG) protected appConfig: AppConfig,
     public dsoNameService: DSONameService,
   ) {
@@ -73,18 +73,18 @@ export class ItemListPreviewComponent implements OnInit {
   ngOnInit(): void {
     this.showThumbnails = this.appConfig.browseBy.showThumbnails;
     this.dsoTitle = this.dsoNameService.getHitHighlights(this.object, this.item);
-    this.context = Context.EntitySearchModal;    
+    this.context = Context.EntitySearchModal;
   }
 
-  public getMonthDateStats(): String {
+  public getMonthDateStats(): string {
     this.http.get(this.serverLocation + '/api/eperson/groups/getmonthdatestats/', {responseType: 'text'}).subscribe((data: any) => {
       this.mothDateStatsCount = data;
      });
     return this.mothDateStatsCount;
   }
 
-  public getMonthStats(): String {
-    let handle = this.item.handle;   
+  public getMonthStats(): string {
+    let handle = this.item.handle;
     handle = handle.replace('/','_');
 
     this.http.get(this.serverLocation + '/api/eperson/groups/getmonthstats/' + handle, {responseType: 'text'}).subscribe((data: any) => {
@@ -94,7 +94,7 @@ export class ItemListPreviewComponent implements OnInit {
     return this.mothStatsCount;
   }
 
-  public getTotalStats(): String {
+  public getTotalStats(): string {
     let handle = this.item.handle;
     handle = handle.replace('/','_');
 

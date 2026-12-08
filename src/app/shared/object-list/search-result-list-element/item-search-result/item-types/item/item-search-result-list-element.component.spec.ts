@@ -10,6 +10,7 @@ import { ItemSearchResult } from '../../../../../object-collection/shared/item-s
 import { DSONameService } from '../../../../../../core/breadcrumbs/dso-name.service';
 import { DSONameServiceMock, UNDEFINED_NAME } from '../../../../../mocks/dso-name.service.mock';
 import { APP_CONFIG } from '../../../../../../../config/app-config.interface';
+import { BitstreamDataService } from '../../../../../../core/data/bitstream-data.service';
 
 let publicationListElementComponent: ItemSearchResultListElementComponent;
 let fixture: ComponentFixture<ItemSearchResultListElementComponent>;
@@ -189,6 +190,7 @@ describe('ItemSearchResultListElementComponent', () => {
     TestBed.configureTestingModule({
       declarations: [ItemSearchResultListElementComponent, TruncatePipe],
       providers: [
+        { provide: BitstreamDataService, useValue: {} },
         { provide: TruncatableService, useValue: {} },
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: APP_CONFIG, useValue: environmentUseThumbs }
@@ -215,9 +217,9 @@ describe('ItemSearchResultListElementComponent', () => {
       expect(publicationListElementComponent.showThumbnails).toBeTrue();
     });
 
-    it('should add ds-thumbnail element', () => {
+    it('should not add ds-thumbnail element (hidden by UM template)', () => {
       const thumbnailElement = fixture.debugElement.query(By.css('ds-thumbnail'));
-      expect(thumbnailElement).toBeTruthy();
+      expect(thumbnailElement).toBeNull();
     });
   });
 
@@ -251,9 +253,9 @@ describe('ItemSearchResultListElementComponent', () => {
       fixture.detectChanges();
     });
 
-    it('should show the publisher span', () => {
+    it('should not show the publisher span (hidden by UM template)', () => {
       const publisherField = fixture.debugElement.query(By.css('span.item-list-publisher'));
-      expect(publisherField).not.toBeNull();
+      expect(publisherField).toBeNull();
     });
   });
 
@@ -299,9 +301,9 @@ describe('ItemSearchResultListElementComponent', () => {
       fixture.detectChanges();
     });
 
-    it('should show the abstract span', () => {
+    it('should not show the abstract span (hidden by UM template)', () => {
       const abstractField = fixture.debugElement.query(By.css('div.item-list-abstract'));
-      expect(abstractField).not.toBeNull();
+      expect(abstractField).toBeNull();
     });
   });
 
@@ -372,6 +374,7 @@ describe('ItemSearchResultListElementComponent', () => {
     TestBed.configureTestingModule({
       declarations: [ItemSearchResultListElementComponent, TruncatePipe],
       providers: [
+        { provide: BitstreamDataService, useValue: {} },
         {provide: TruncatableService, useValue: {}},
         {provide: DSONameService, useClass: DSONameServiceMock},
         { provide: APP_CONFIG, useValue: enviromentNoThumbs }

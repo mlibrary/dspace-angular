@@ -7,7 +7,7 @@ import { MenuID } from '../../../menu/menu-id.model';
 import { MenuSection } from '../../../menu/menu-section.model';
 
 import { RoleService } from '../../../../core/roles/role.service';
-import { combineLatest, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 /**
  * Represents a non-expandable section in the dso edit menus
  */
@@ -26,7 +26,7 @@ export class DsoEditMenuSectionComponent extends MenuSectionComponent implements
   canActivate: boolean;
 
   isAdmin$: Observable<boolean>;
-  isSiteAdmin
+  isSiteAdmin;
   constructor(
     @Inject('sectionDataProvider') menuSection: MenuSection,
     protected menuService: MenuService,

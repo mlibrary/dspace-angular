@@ -33,6 +33,7 @@ describe('FileDownloadLinkComponent', () => {
     });
     item = Object.assign(new Item(), {
       uuid: 'itemUuid',
+      metadata: {},
       _links: {
         self: {href: 'obj-selflink'}
       }
@@ -94,7 +95,7 @@ describe('FileDownloadLinkComponent', () => {
         beforeEach(() => {
           fixture = TestBed.createComponent(FileDownloadLinkComponent);
           component = fixture.componentInstance;
-          component.item = item;
+          component.item = Object.assign(new Item(), item, {metadata: {'dc.requestcopy.email': [{value: 'a@b.c'}]}});
           component.bitstream = bitstream;
           fixture.detectChanges();
         });
@@ -108,8 +109,8 @@ describe('FileDownloadLinkComponent', () => {
           fixture.detectChanges();
           const link = fixture.debugElement.query(By.css('a'));
           expect(link.injector.get(RouterLinkDirectiveStub).routerLink).toContain(new URLCombiner(getItemModuleRoute(), item.uuid, 'request-a-copy').toString());
-          const lock = fixture.debugElement.query(By.css('.fa-lock')).nativeElement;
-          expect(lock).toBeTruthy();
+          const lock = fixture.debugElement.query(By.css('.fa-lock'));
+          expect(lock).toBeNull();
         });
       });
       describe('when the user has no download rights and no request a copy rights', () => {
@@ -136,8 +137,8 @@ describe('FileDownloadLinkComponent', () => {
           fixture.detectChanges();
           const link = fixture.debugElement.query(By.css('a'));
           expect(link.injector.get(RouterLinkDirectiveStub).routerLink).toContain(new URLCombiner(getBitstreamModuleRoute(), bitstream.uuid, 'download').toString());
-          const lock = fixture.debugElement.query(By.css('.fa-lock')).nativeElement;
-          expect(lock).toBeTruthy();
+          const lock = fixture.debugElement.query(By.css('.fa-lock'));
+          expect(lock).toBeNull();
         });
       });
     });

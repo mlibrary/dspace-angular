@@ -4,10 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import {
-  DynamicFormArrayModel,
   DynamicFormControlEvent,
-  DynamicFormGroupModel,
-  DynamicSelectModel
+  DynamicFormGroupModel
 } from '@ng-dynamic-forms/core';
 
 import { FormBuilderService } from '../../../../../shared/form/builder/form-builder.service';
@@ -45,8 +43,8 @@ import {
 import {
   JsonPatchOperationPathCombiner
 } from '../../../../../core/json-patch/builder/json-patch-operation-path-combiner';
-import { dateToISOFormat } from '../../../../../shared/date.util';
 import { of } from 'rxjs';
+import { AuthService } from '../../../../../core/auth/auth.service';
 
 const jsonPatchOpBuilder: any = jasmine.createSpyObj('jsonPatchOpBuilder', {
   add: jasmine.createSpy('add'),
@@ -95,6 +93,7 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
         TestComponent
       ],
       providers: [
+        { provide: AuthService, useValue: { buildAuthHeader: () => 'Bearer token' } },
         { provide: FormService, useValue: getMockFormService() },
         { provide: SubmissionService, useClass: SubmissionServiceStub },
         { provide: SubmissionJsonPatchOperationsService, useValue: submissionJsonPatchOperationsServiceStub },
@@ -178,20 +177,13 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
     it('should init form model properly', () => {
       comp.fileData = fileData;
       comp.formId = 'testFileForm';
-      const maxStartDate = {year: 2022, month: 1, day: 12};
-      const maxEndDate = {year: 2019, month: 7, day: 12};
 
       comp.ngOnInit();
 
       expect(comp.formModel).toBeDefined();
-      expect(comp.formModel.length).toBe(2);
+      // UM Change: access conditions are not editable per file
+      expect(comp.formModel.length).toBe(1);
       expect(comp.formModel[0] instanceof DynamicFormGroupModel).toBeTruthy();
-      expect(comp.formModel[1] instanceof DynamicFormArrayModel).toBeTruthy();
-      expect((comp.formModel[1] as DynamicFormArrayModel).groups.length).toBe(2);
-      const startDateModel = formbuilderService.findById('startDate', comp.formModel);
-      expect(startDateModel.max).toEqual(maxStartDate);
-      const endDateModel = formbuilderService.findById('endDate', comp.formModel);
-      expect(endDateModel.max).toEqual(maxEndDate);
     });
 
     it('should call setOptions method onChange', () => {
@@ -208,32 +200,6 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
       comp.onChange(dynamicFormControlChangeEvent);
 
       expect(comp.setOptions).toHaveBeenCalled();
-    });
-
-    it('should update form model on group select', () => {
-
-      comp.fileData = fileData;
-      comp.formId = 'testFileForm';
-
-      comp.ngOnInit();
-
-      const model: DynamicSelectModel<string> = formbuilderService.findById('name', comp.formModel, 0);
-      const formGroup = formbuilderService.createFormGroup(comp.formModel);
-      const control = formbuilderService.getFormControlById('name', formGroup, comp.formModel, 0);
-
-      spyOn(control.parent, 'markAsDirty').and.callThrough();
-
-      control.value = 'openaccess';
-      comp.setOptions(model, control);
-      expect(control.parent.markAsDirty).toHaveBeenCalled();
-
-      control.value = 'lease';
-      comp.setOptions(model, control);
-      expect(control.parent.markAsDirty).toHaveBeenCalled();
-
-      control.value = 'embargo';
-      comp.setOptions(model, control);
-      expect(control.parent.markAsDirty).toHaveBeenCalled();
     });
 
     it('should retrieve Value From Field properly', () => {
@@ -266,11 +232,6 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
       ];
       operationsService.jsonPatchByResourceID.and.returnValue(of(response));
 
-      const accessConditionsToSave = [
-        { name: 'openaccess' },
-        { name: 'lease', endDate: dateToISOFormat('2019-01-16T00:00:00Z') },
-        { name: 'embargo', startDate: dateToISOFormat('2019-01-16T00:00:00Z') },
-      ];
       comp.saveBitstreamData();
       tick();
 
@@ -289,9 +250,9 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
       );
 
       path = 'accessConditions';
-      expect(operationsBuilder.add).toHaveBeenCalledWith(
+      expect(operationsBuilder.add).not.toHaveBeenCalledWith(
         pathCombiner.getPath(path),
-        accessConditionsToSave,
+        jasmine.anything(),
         true
       );
 

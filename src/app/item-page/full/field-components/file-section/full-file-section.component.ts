@@ -54,7 +54,7 @@ export class FullFileSectionComponent extends FileSectionComponent implements On
     bitstreamDataService: BitstreamDataService,
     protected notificationsService: NotificationsService,
     protected translateService: TranslateService,
-    protected configService: ConfigurationDataService,    
+    protected configService: ConfigurationDataService,
     protected paginationService: PaginationService,
     public dsoNameService: DSONameService,
     @Inject(APP_CONFIG) protected appConfig: AppConfig

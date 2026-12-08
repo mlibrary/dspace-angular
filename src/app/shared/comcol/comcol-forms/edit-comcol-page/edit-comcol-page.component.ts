@@ -6,8 +6,6 @@ import { RemoteData } from '../../../../core/data/remote-data';
 import { isNotEmpty } from '../../../empty.util';
 import { DSpaceObject } from '../../../../core/shared/dspace-object.model';
 import { HttpClient } from '@angular/common/http';
-import { Collection } from '../../../../core/shared/collection.model';
-import { ChangeDetectorRef } from '@angular/core';
 
 // UM Used for global config paramter - location of backend.
 import { environment } from '../../../../../environments/environment';
@@ -21,8 +19,8 @@ import { environment } from '../../../../../environments/environment';
 })
 export class EditComColPageComponent<TDomain extends DSpaceObject> implements OnInit {
 
-  subscribeStats: boolean = false; // Ensure this reflects the current subscription state
-  showContent: boolean = false;
+  subscribeStats = false; // Ensure this reflects the current subscription state
+  showContent = false;
 
   /**
    * The type of DSpaceObject (used to create i18n messages)
@@ -77,14 +75,14 @@ export class EditComColPageComponent<TDomain extends DSpaceObject> implements On
       this.type = value.payload.type;
 
       this.http.get(this.serverLocation + '/api/eperson/groups/issubscribed_admin/' + id, { responseType: 'text' }).subscribe((data: any) => {
-        this.subscribeStats = data === "true";
+        this.subscribeStats = data === 'true';
       });
     });
   }
 
   public goToCollectionAdminStats(id: string) {
-    var link = document.createElement('a');
-    var working_href = 'https://angular.io/guide/router?restrict=1' + 'collid=' + id;
+    let link = document.createElement('a');
+    let working_href = 'https://angular.io/guide/router?restrict=1' + 'collid=' + id;
     link.href = working_href;
     link.click();
   }

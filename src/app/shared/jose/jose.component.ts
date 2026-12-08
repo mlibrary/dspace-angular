@@ -1,5 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
-import { trigger } from '@angular/animations';
+import { Component } from '@angular/core';
 
 
 @Component({

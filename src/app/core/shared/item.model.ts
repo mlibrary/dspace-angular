@@ -118,16 +118,13 @@ export class Item extends DSpaceObject implements ChildHALResource, HandleObject
   thumbnail?: Observable<RemoteData<Bitstream>>;
 
   get withdrawReason(): string {
-    let reason : string;
+    let reason: string;
     reason = this.firstMetadataValue('dc.description.withdrawalreason');
-    if ( reason )
-    {
+    if ( reason ) {
 	return reason;
-    }
-    else
-   {
+    } else {
 	return '';
-   }	
+   }
   }
 
   /**

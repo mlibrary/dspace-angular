@@ -67,68 +67,32 @@ describe('SearchNavbarComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('when you click on search icon', () => {
-    beforeEach(fakeAsync(() => {
-      spyOn(component, 'expand').and.callThrough();
+  describe('when submitting the search form', () => {
+    beforeEach(() => {
       spyOn(component, 'onSubmit').and.callThrough();
       spyOn(router, 'navigate');
-      const searchIcon = fixture.debugElement.query(By.css('#search-navbar-container form .submit-icon'));
-      searchIcon.triggerEventHandler('click', {
-        preventDefault: () => {/**/
-        }
-      });
+    });
+
+    it('should navigate to the search page with an empty query', fakeAsync(() => {
+      const form = fixture.debugElement.query(By.css('#search-navbar-container form'));
+      form.triggerEventHandler('ngSubmit', null);
       tick();
-      fixture.detectChanges();
+      const extras: NavigationExtras = {queryParams: { query: '' }, queryParamsHandling: 'merge'};
+      expect(component.onSubmit).toHaveBeenCalledWith({ query: '' });
+      expect(router.navigate).toHaveBeenCalledWith(['search'], extras);
     }));
 
-    it('input expands', () => {
-      expect(component.expand).toHaveBeenCalled();
-    });
-
-    describe('empty query', () => {
-      describe('press submit button', () => {
-        beforeEach(fakeAsync(() => {
-          const searchIcon = fixture.debugElement.query(By.css('#search-navbar-container form .submit-icon'));
-          searchIcon.triggerEventHandler('click', {
-            preventDefault: () => {/**/
-            }
-          });
-          tick();
-          fixture.detectChanges();
-        }));
-        it('to search page with empty query', () => {
-          const extras: NavigationExtras = {queryParams: { query: '' }, queryParamsHandling: 'merge'};
-          expect(component.onSubmit).toHaveBeenCalledWith({ query: '' });
-          expect(router.navigate).toHaveBeenCalledWith(['search'], extras);
-        });
-      });
-    });
-
-    describe('fill in some query', () => {
-      let searchInput;
-      beforeEach(async () => {
-        await fixture.whenStable();
-        fixture.detectChanges();
-        searchInput = fixture.debugElement.query(By.css('#search-navbar-container form input'));
-        searchInput.nativeElement.value = 'test';
-        searchInput.nativeElement.dispatchEvent(new Event('input'));
-        fixture.detectChanges();
-      });
-      describe('press submit button', () => {
-        beforeEach(fakeAsync(() => {
-          const searchIcon = fixture.debugElement.query(By.css('#search-navbar-container form .submit-icon'));
-          searchIcon.triggerEventHandler('click', null);
-          tick();
-          fixture.detectChanges();
-        }));
-        it('to search page with query', async () => {
-          const extras: NavigationExtras = { queryParams: { query: 'test' }, queryParamsHandling: 'merge'};
-          expect(component.onSubmit).toHaveBeenCalledWith({ query: 'test' });
-
-          expect(router.navigate).toHaveBeenCalledWith(['search'], extras);
-        });
-      });
-    });
-
+    it('should navigate to the search page with the entered query', fakeAsync(() => {
+      const searchInput = fixture.debugElement.query(By.css('#search-navbar-container form input'));
+      searchInput.nativeElement.value = 'test';
+      searchInput.nativeElement.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      const form = fixture.debugElement.query(By.css('#search-navbar-container form'));
+      form.triggerEventHandler('ngSubmit', null);
+      tick();
+      const extras: NavigationExtras = { queryParams: { query: 'test' }, queryParamsHandling: 'merge'};
+      expect(component.onSubmit).toHaveBeenCalledWith({ query: 'test' });
+      expect(router.navigate).toHaveBeenCalledWith(['search'], extras);
+    }));
   });
 });

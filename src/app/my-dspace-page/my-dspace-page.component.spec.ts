@@ -1,3 +1,4 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
@@ -42,7 +43,7 @@ describe('MyDSpacePageComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), NoopAnimationsModule, NgbCollapseModule],
+      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), HttpClientTestingModule, NoopAnimationsModule, NgbCollapseModule],
       declarations: [MyDSpacePageComponent],
       providers: [
         { provide: SearchService, useValue: searchServiceStub },

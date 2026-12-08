@@ -61,8 +61,7 @@ export interface AccessConditionGroupsMapEntry {
 @renderSectionFor(SectionsType.Upload)
 export class SubmissionSectionUploadComponent
   extends SectionModelComponent
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   public AlertTypeEnum = AlertType;
   public fileIndexes: string[] = [];
   public fileList: any[] = [];
@@ -74,7 +73,7 @@ export class SubmissionSectionUploadComponent
   public availableAccessConditionOptions: AccessConditionOption[];
   public required$ = new BehaviorSubject<boolean>(true);
   protected subs: Subscription[] = [];
-  
+
   public uploadEnabled$: Observable<boolean>;
   public uploadFilesOptions: UploaderOptions = new UploaderOptions();
 

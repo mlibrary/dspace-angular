@@ -40,6 +40,8 @@ import { BrowseDefinitionDataService } from '../../../../core/browse/browse-defi
 import {
   BrowseDefinitionDataServiceStub
 } from '../../../../shared/testing/browse-definition-data-service.stub';
+import { ConfigurationDataService } from '../../../../core/data/configuration-data.service';
+import { createConfigurationDataServiceSpy } from '../../../../shared/mocks/configuration-data.service.mock';
 
 const noMetadata = new MetadataMap();
 
@@ -73,6 +75,7 @@ describe('PublicationComponent', () => {
       ],
       declarations: [PublicationComponent, GenericItemPageFieldComponent, TruncatePipe],
       providers: [
+        { provide: ConfigurationDataService, useValue: createConfigurationDataServiceSpy() },
         { provide: ItemDataService, useValue: {} },
         { provide: TruncatableService, useValue: {} },
         { provide: RelationshipDataService, useValue: {} },

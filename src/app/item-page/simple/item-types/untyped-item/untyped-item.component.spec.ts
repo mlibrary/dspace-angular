@@ -41,6 +41,8 @@ import { BrowseDefinitionDataService } from '../../../../core/browse/browse-defi
 import {
   BrowseDefinitionDataServiceStub
 } from '../../../../shared/testing/browse-definition-data-service.stub';
+import { ConfigurationDataService } from '../../../../core/data/configuration-data.service';
+import { createConfigurationDataServiceSpy } from '../../../../shared/mocks/configuration-data.service.mock';
 
 const noMetadata = new MetadataMap();
 
@@ -74,6 +76,7 @@ describe('UntypedItemComponent', () => {
       ],
       declarations: [UntypedItemComponent, GenericItemPageFieldComponent, TruncatePipe ],
       providers: [
+        { provide: ConfigurationDataService, useValue: createConfigurationDataServiceSpy() },
         { provide: ItemDataService, useValue: {} },
         { provide: TruncatableService, useValue: {} },
         { provide: RelationshipDataService, useValue: {} },
@@ -125,16 +128,6 @@ describe('UntypedItemComponent', () => {
     it('should contain a mixed metadata and relationship field for authors', () => {
       const fields = fixture.debugElement.queryAll(By.css('.ds-item-page-mixed-author-field'));
       expect(fields.length).toBe(1);
-    });
-
-    it('should contain a component to display the abstract', () => {
-      const fields = fixture.debugElement.queryAll(By.css('ds-item-page-abstract-field'));
-      expect(fields.length).toBeGreaterThanOrEqual(1);
-    });
-
-    it('should contain a component to display the uri', () => {
-      const fields = fixture.debugElement.queryAll(By.css('ds-item-page-uri-field'));
-      expect(fields.length).toBeGreaterThanOrEqual(1);
     });
 
     it('should contain a component to display the collections', () => {

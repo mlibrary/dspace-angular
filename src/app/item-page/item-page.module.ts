@@ -117,7 +117,7 @@ const DECLARATIONS = [
   ItemPageMetricsFieldComponent,
   ItemPageAltmetricFieldComponent,
   ItemPageMetricsDimensionsFieldComponent,
-  ItemPageDimensionsFieldComponent,  
+  ItemPageDimensionsFieldComponent,
 ];
 
 const DIRECTIVES = [

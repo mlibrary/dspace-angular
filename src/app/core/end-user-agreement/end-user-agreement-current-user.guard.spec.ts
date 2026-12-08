@@ -2,7 +2,7 @@ import { EndUserAgreementCurrentUserGuard } from './end-user-agreement-current-u
 import { EndUserAgreementService } from './end-user-agreement.service';
 import { Router, UrlTree } from '@angular/router';
 import { of as observableOf } from 'rxjs';
-import { environment } from '../../../environments/environment.test';
+import { environment } from '../../../environments/environment';
 
 describe('EndUserAgreementGuard', () => {
   let guard: EndUserAgreementCurrentUserGuard;
@@ -11,6 +11,7 @@ describe('EndUserAgreementGuard', () => {
   let router: Router;
 
   beforeEach(() => {
+    environment.info.enableEndUserAgreement = true;
     endUserAgreementService = jasmine.createSpyObj('endUserAgreementService', {
       hasCurrentUserAcceptedAgreement: observableOf(true)
     });

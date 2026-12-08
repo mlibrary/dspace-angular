@@ -1,6 +1,7 @@
 import { EndUserAgreementService } from './end-user-agreement.service';
 import { Router, UrlTree } from '@angular/router';
 import { EndUserAgreementCookieGuard } from './end-user-agreement-cookie.guard';
+import { environment } from '../../../environments/environment';
 
 describe('EndUserAgreementCookieGuard', () => {
   let guard: EndUserAgreementCookieGuard;
@@ -9,6 +10,7 @@ describe('EndUserAgreementCookieGuard', () => {
   let router: Router;
 
   beforeEach(() => {
+    environment.info.enableEndUserAgreement = true;
     endUserAgreementService = jasmine.createSpyObj('endUserAgreementService', {
       isCookieAccepted: true
     });

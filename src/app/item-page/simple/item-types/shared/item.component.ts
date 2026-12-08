@@ -10,9 +10,8 @@ import { Router } from '@angular/router';
 
 // UM Change to get hadnle and doi Prefix
 import { ConfigurationDataService } from '../../../../core/data/configuration-data.service';
-import {      
+import {
   getFirstCompletedRemoteData,
-  getFirstSucceededRemoteData,
   getRemoteDataPayload
 } from '../../../../core/shared/operators';
 
@@ -109,7 +108,7 @@ export class ItemComponent implements OnInit {
           } else {
             this.handlePrefix = remoteData.values[0];
           }
-      })
+      });
 
 
     this.configService.findByPropertyName('identifier.doi.prefix').pipe(
@@ -121,6 +120,6 @@ export class ItemComponent implements OnInit {
           } else {
             this.doiPrefix = remoteData.values[0];
           }
-      })
+      });
   }
 }

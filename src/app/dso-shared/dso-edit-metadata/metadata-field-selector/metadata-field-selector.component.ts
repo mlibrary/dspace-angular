@@ -164,6 +164,7 @@ export class MetadataFieldSelectorComponent implements OnInit, OnDestroy, AfterV
         .pipe(
           switchMap(([query, page]: [string, number]) => {
             this.loading = true;
+            this.showInvalid = false;
             if (page === 1) {
               this.mdFieldOptions$.next([]);
             }

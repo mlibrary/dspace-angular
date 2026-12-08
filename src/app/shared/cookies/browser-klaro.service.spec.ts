@@ -102,6 +102,7 @@ describe('BrowserKlaroService', () => {
     mockConfig = {
       translations: {
         zz: {
+          consentNotice: {},
           purposes: {},
           test: {
             testeritis: testKey

@@ -211,9 +211,8 @@ describe('BitstreamRequestACopyPageComponent', () => {
         component = fixture.componentInstance;
         fixture.detectChanges();
       });
-      it('should show an alert indicating the user can download the file', () => {
-        const alert = fixture.debugElement.query(By.css('.alert')).nativeElement;
-        expect(alert.innerHTML).toContain('bitstream-request-a-copy.alert.canDownload');
+      it('should not show a download alert (disabled by UM customization)', () => {
+        expect(fixture.debugElement.query(By.css('.alert'))).toBeNull();
       });
     });
   });

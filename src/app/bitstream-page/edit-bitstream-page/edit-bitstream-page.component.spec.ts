@@ -273,8 +273,8 @@ describe('EditBitstreamPageComponent', () => {
         comp.updateNewFormatLayout(allFormats[0].id);
       });
 
-      it('should remove the invisible class from the \"New Format\" input', () => {
-        expect(comp.formLayout.newFormat.grid.host).not.toContain('invisible');
+      it('should keep the \"New Format\" input invisible (UM never treats formats as unknown)', () => {
+        expect(comp.formLayout.newFormat.grid.host).toContain('invisible');
       });
     });
 

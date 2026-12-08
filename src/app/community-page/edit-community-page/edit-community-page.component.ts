@@ -17,7 +17,7 @@ export class EditCommunityPageComponent extends EditComColPageComponent<Communit
   type = 'community';
 
   public constructor(
-    protected http: HttpClient,    
+    protected http: HttpClient,
     protected router: Router,
     protected route: ActivatedRoute
   ) {
