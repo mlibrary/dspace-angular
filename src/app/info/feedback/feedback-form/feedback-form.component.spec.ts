@@ -78,7 +78,7 @@ describe('FeedbackFormComponent', () => {
   describe('when message is inserted', () => {
 
     beforeEach(() => {
-      component.feedbackForm.patchValue({ message: 'new feedback' });
+      component.feedbackForm.patchValue({ message: 'new feedback', email: 'test@example.com', subject: 'subject' });
       fixture.detectChanges();
     });
 

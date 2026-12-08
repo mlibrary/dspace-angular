@@ -410,12 +410,9 @@ describe('MenuResolver', () => {
         });
       });
 
-      it('should show access control section', () => {
+      it('should show the access control groups item', () => {
         expect(menuService.addSection).toHaveBeenCalledWith(MenuID.ADMIN, jasmine.objectContaining({
-          id: 'access_control', visible: true,
-        }));
-        expect(menuService.addSection).toHaveBeenCalledWith(MenuID.ADMIN, jasmine.objectContaining({
-          parentID: 'access_control', visible: true,
+          id: 'access_control_groups', parentID: 'access_control', visible: true,
         }));
       });
     });

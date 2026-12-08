@@ -306,7 +306,7 @@ describe('SystemWideAlertFormComponent', () => {
   describe('back', () => {
     it('should navigate back to the home page', () => {
       comp.back();
-      expect(router.navigate).toHaveBeenCalledWith(['/home']);
+      expect(router.navigate).toHaveBeenCalledWith(['/documents']);
     });
   });
 

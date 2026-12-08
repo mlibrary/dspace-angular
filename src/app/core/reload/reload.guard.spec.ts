@@ -44,7 +44,7 @@ describe('ReloadGuard', () => {
 
       it('should create a UrlTree to home', () => {
         guard.canActivate(route, undefined);
-        expect(router.createUrlTree).toHaveBeenCalledWith(['home']);
+        expect(router.createUrlTree).toHaveBeenCalledWith(['documents']);
       });
     });
   });

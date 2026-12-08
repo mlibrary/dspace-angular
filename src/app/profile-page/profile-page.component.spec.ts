@@ -266,9 +266,9 @@ describe('ProfilePageComponent', () => {
           getTestScheduler().expectObservable(component.canChangePassword$).toBe('(a)', { a: true });
         });
 
-        it('should show the security section on the page', () => {
+        it('should not show the security section on the page (removed in UM template)', () => {
           fixture.detectChanges();
-          expect(fixture.debugElement.query(By.css('.security-section'))).not.toBeNull();
+          expect(fixture.debugElement.query(By.css('.security-section'))).toBeNull();
         });
       });
 
@@ -289,9 +289,9 @@ describe('ProfilePageComponent', () => {
     });
 
   describe('check for specialGroups', () => {
-    it('should contains specialGroups list', () => {
+    it('should not contain specialGroups list (removed in UM template)', () => {
       const specialGroupsEle = fixture.debugElement.query(By.css('[data-test="specialGroups"]'));
-      expect(specialGroupsEle).toBeTruthy();
+      expect(specialGroupsEle).toBeFalsy();
     });
 
     it('should not contains specialGroups list', () => {

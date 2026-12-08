@@ -151,7 +151,7 @@ describe('DenyRequestCopyComponent', () => {
       });
 
       it('should navigate to the homepage', () => {
-        expect(router.navigateByUrl).toHaveBeenCalledWith('/');
+        expect(router.navigateByUrl).toHaveBeenCalledWith('/documents');
       });
     });
 
