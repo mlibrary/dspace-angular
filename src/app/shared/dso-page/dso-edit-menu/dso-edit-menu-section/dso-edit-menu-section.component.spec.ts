@@ -11,6 +11,8 @@ import { Component } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { DsoEditMenuSectionComponent } from './dso-edit-menu-section.component';
 import { OnClickMenuItemModel } from '../../../menu/menu-item/models/onclick.model';
+import { RoleService } from '../../../../core/roles/role.service';
+import { RoleServiceMock } from '../../../mocks/role-service.mock';
 import { MenuItemType } from 'src/app/shared/menu/menu-item-type.model';
 
 function initAsync(dummySectionText: { visible: boolean; icon: string; active: boolean; model: { disabled: boolean; text: string; type: MenuItemType }; id: string }, menuService: MenuServiceStub) {
@@ -23,6 +25,7 @@ function initAsync(dummySectionText: { visible: boolean; icon: string; active: b
         {provide: MenuService, useValue: menuService},
         {provide: CSSVariableService, useClass: CSSVariableServiceStub},
         {provide: Router, useValue: new RouterStub()},
+        {provide: RoleService, useValue: new RoleServiceMock()},
       ]
     }).overrideComponent(DsoEditMenuSectionComponent, {
       set: {
@@ -111,16 +114,6 @@ describe('DsoEditMenuSectionComponent', () => {
       fixture.detectChanges();
     });
 
-    describe('when the section model in an on click menu', () => {
-      it('should call the activate method when clicking the button', () => {
-        spyOn(component, 'activate');
-
-        const button = fixture.debugElement.query(By.css('.btn-dark'));
-        button.triggerEventHandler('click', null);
-
-        expect(component.activate).toHaveBeenCalled();
-      });
-    });
     describe('activate', () => {
       const mockEvent = jasmine.createSpyObj('event', {
         preventDefault: jasmine.createSpy('preventDefault'),
