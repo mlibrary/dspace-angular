@@ -119,14 +119,28 @@ jobs:
           docker compose -f ./docker/docker-compose-ci.yml up -d --wait --wait-timeout 600
           docker compose -f ./docker/docker-compose-ci.yml exec -T backend /dspace/bin/dspace create-administrator -e dspacedemo+admin@gmail.com -f Demo -l Admin -p dspace -c en
           docker container ls
+      - name: Start app in SSR mode
+        run: |
+          nohup yarn run serve:ssr > ssr.log 2>&1 &
+      - name: Wait for backend and app
+        run: |
+          # The 'sites' endpoint also ensures the database is ready
+          for url in http://127.0.0.1:8080/server/api/core/sites http://127.0.0.1:4000; do
+            printf 'Waiting for %s' "$url"
+            for i in $(seq 1 60); do
+              if curl --output /dev/null --silent --fail "$url"; then echo " ok"; continue 2; fi
+              printf '.'
+              sleep 2
+            done
+            echo " timed out"
+            echo "--- ssr.log ---"; cat ssr.log
+            docker compose -f ./docker/docker-compose-ci.yml logs --tail 100 backend
+            exit 1
+          done
       - name: Run e2e tests
         uses: cypress-io/github-action@v6.10.1
         with:
           browser: chrome
-          start: yarn run serve:ssr
-          # The 'sites' endpoint also ensures the database is ready
-          wait-on: http://127.0.0.1:8080/server/api/core/sites, http://127.0.0.1:4000
-          wait-on-timeout: 120
       - name: Upload e2e videos
         if: always()
         uses: actions/upload-artifact@v4.6.2
