@@ -15,9 +15,8 @@ import { DSONameService } from '../../core/breadcrumbs/dso-name.service';
 
 
 import { ConfigurationDataService } from '../../core/data/configuration-data.service';
-import {      
+import {
   getFirstCompletedRemoteData,
-  getFirstSucceededRemoteData,
   getRemoteDataPayload
 } from '../../core/shared/operators';
 
@@ -75,48 +74,36 @@ export class ListfilesComponent implements OnInit {
           } else {
             this.formatId = remoteData.values[0];
           }
-      })
+      });
 
     this.getNextPageDisplay();
   }
 
  getIconForFileRestriction(desc: string): string {
 
-      if ( desc == null)
-      {
-         return ""; 
-      }
-      else if ( (desc.toLowerCase().includes('restricted to u') ) )
-      {
+      if ( desc == null) {
+         return '';
+      } else if ( (desc.toLowerCase().includes('restricted to u') ) ) {
          return "<img alt='Restricted to current U-M faculty, staff, and students' src='/assets/dspace/images/doc_icons/u-m_campus_only_access_icon.png' title='Restricted to current U-M faculty, staff, and students'/>";
-      }
-      else if ( (desc.toLowerCase().includes('restricted to on-site access at biological station') ) )
-      {
+      } else if ( (desc.toLowerCase().includes('restricted to on-site access at biological station') ) ) {
          return "<img alt='Restricted to on-site access at Biological Station' src='/assets/dspace/images/doc_icons/u-m_campus_only_access_icon.png' title='Restricted to on-site access at Biological Station'/>";
-      }
-      else if ( (desc.toLowerCase().includes('restricted to on-site access at bentley historical library') ) )
-      {
+      } else if ( (desc.toLowerCase().includes('restricted to on-site access at bentley historical library') ) ) {
          return "<img alt='Restricted to on-site access at Bentley Historical Library' src='/assets/dspace/images/doc_icons/u-m_campus_only_access_icon.png' title='Restricted to on-site access at Bentley Historical Library'/>";
-      }
-      else 
-      {
-         return "";
+      } else {
+         return '';
       }
 
   }
 
   getIconForRequestCopy(desc: string): string {
-      if ( desc == null)
-      {
-         return ""; 
-      }
-      else 
-      {
+      if ( desc == null) {
+         return '';
+      } else {
         return "<img alt='Request Copy' src='/assets/dspace/images/doc_icons/lock.gif' title='Request Copy'/>";
       }
   }
 
-  getNextPageDisplay(): void { 
+  getNextPageDisplay(): void {
     this.isLoading = true;
     if (this.currentPage === undefined) {
       this.currentPage = 1;

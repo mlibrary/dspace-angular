@@ -22,7 +22,7 @@ export class ForwardClientIpInterceptor implements HttpInterceptor {
 
 // This came from here: https://github.com/DSpace/dspace-angular/issues/2902
 // UM Change.  I was having issues getting the referer, aske Tim about it and
-// he pointed me to this.  This is not solve the issue, but seems like it would 
+// he pointed me to this.  This is not solve the issue, but seems like it would
 // be good to have anyway
     const headers = { 'X-Forwarded-For': clientIp };
     // if the request has a user-agent retain it

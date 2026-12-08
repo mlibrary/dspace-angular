@@ -215,21 +215,16 @@ export class MetadataService {
   private setRightsTag(): void {
     const value = this.getMetaTagValue('dc.rights.robot');
 
-    let rights: string
-    if ( value === undefined )
-    {
-      rights = "index,nofollow";
-    }
-    else
-    {
-      if ( value === "IndexNoFollow" )
-      {
-        rights = "index,nofollow";
+    let rights: string;
+    if ( value === undefined ) {
+      rights = 'index,nofollow';
+    } else {
+      if ( value === 'IndexNoFollow' ) {
+        rights = 'index,nofollow';
       }
-      if ( value === "NoIndexNoFollow" )
-      {   
-        rights = "noindex,nofollow";
-      }   
+      if ( value === 'NoIndexNoFollow' ) {
+        rights = 'noindex,nofollow';
+      }
     }
     this.addMetaTag('rights', rights);
   }

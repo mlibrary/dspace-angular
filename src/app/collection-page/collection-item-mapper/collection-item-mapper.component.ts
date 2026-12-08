@@ -288,23 +288,23 @@ export class CollectionItemMapperComponent implements OnInit {
    */
   checkUncheckAll (form) {
 
-   var defaultedElements = document.getElementsByTagName("input");
-   var mapButton = document.getElementsByClassName("item-confirm");
-   var theElement;   
-   var event = new Event('change');
+   let defaultedElements = document.getElementsByTagName('input');
+   let mapButton = document.getElementsByClassName('item-confirm');
+   let theElement;
+   let event = new Event('change');
 
-   for (var i=0; i != defaultedElements.length; i++){
-    if ( defaultedElements[i].name == 'checkall'){
+   for (let i = 0; i !== defaultedElements.length; i++){
+    if ( defaultedElements[i].name === 'checkall'){
         theElement = defaultedElements[i];
     }
    }
 
-   for (var i=0; i != defaultedElements.length; i++){
-    if (defaultedElements[i].type == 'checkbox'){
-        defaultedElements[i].checked=theElement.checked;
-        defaultedElements[i].setAttribute("ng-reflect-model", theElement.checked);
-        (mapButton[0] as HTMLButtonElement).disabled= !theElement.checked;
-      
+   for (let i = 0; i !== defaultedElements.length; i++){
+    if (defaultedElements[i].type === 'checkbox'){
+        defaultedElements[i].checked = theElement.checked;
+        defaultedElements[i].setAttribute('ng-reflect-model', theElement.checked);
+        (mapButton[0] as HTMLButtonElement).disabled = !theElement.checked;
+
         defaultedElements[i].dispatchEvent(event);
     }
    }

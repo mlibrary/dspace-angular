@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { HeaderComponent as BaseComponent } from '../../../../app/header/header.component';
 
 import { Router, NavigationEnd  } from '@angular/router';

@@ -319,7 +319,7 @@ export const models =
     Bitstream,
     BitstreamFormat,
     Item,
-    ItemRequest,    
+    ItemRequest,
     Site,
     Collection,
     Community,

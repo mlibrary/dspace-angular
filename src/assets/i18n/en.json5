@@ -1893,7 +1893,7 @@
 
   "info.feedback.error.message.required": "A comment is required",
 
-  "info.feedback.error.subject.required" : "A subject is required",
+  "info.feedback.error.subject.required": "A subject is required",
 
   "info.feedback.page-label": "Page",
 
@@ -5331,6 +5331,6 @@
 
   "cc-license.sampling.option.ncsamplingplus.label": "NonCommercial Sampling Plus",
 
-  "cc-license.sampling.option.ncsamplingplus.hint": "Visitors may sample, remix or transform parts of your work, and copy and distribute the entire work, but only for non-commercial purposes."
+  "cc-license.sampling.option.ncsamplingplus.hint": "Visitors may sample, remix or transform parts of your work, and copy and distribute the entire work, but only for non-commercial purposes.",
 
 }

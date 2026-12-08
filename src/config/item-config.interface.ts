@@ -14,5 +14,5 @@ export interface ItemConfig extends Config {
     pageSize: number;
   }
 
-  showAltmetricBadge: boolean;  
+  showAltmetricBadge: boolean;
 }
