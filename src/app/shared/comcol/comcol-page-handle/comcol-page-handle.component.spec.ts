@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { ComcolPageHandleComponent } from './comcol-page-handle.component';
 
 const handle = 'http://localhost:4000/handle/123456789/2';
+const expected = 'https://hdl.handle.net/123456789/2';
 
 describe('ComcolPageHandleComponent', () => {
   let component: ComcolPageHandleComponent;
@@ -40,8 +41,8 @@ describe('ComcolPageHandleComponent', () => {
     fixture.detectChanges();
 
     const link = fixture.debugElement.query(By.css('a'));
-    expect(link.nativeElement.getAttribute('href')).toBe(handle);
-    expect(link.nativeElement.innerHTML).toBe(handle);
+    expect(link.nativeElement.getAttribute('href')).toBe(expected);
+    expect(link.nativeElement.innerHTML).toBe(expected);
 
   });
 
