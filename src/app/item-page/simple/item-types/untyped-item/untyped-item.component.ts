@@ -80,8 +80,8 @@ export class UntypedItemComponent extends ItemComponent {
 
   public getHandle(values: string[]): string {
     for (const value of values) {
-      if (value.includes('https://hdl.handle.net/') ){
-        return  value.replace('https://hdl.handle.net/', '');
+      if (value.startsWith('https://hdl.handle.net/')) {
+        return value.substring('https://hdl.handle.net/'.length);
       }
     }
   }
