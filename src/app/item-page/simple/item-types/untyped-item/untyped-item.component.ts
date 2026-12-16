@@ -10,7 +10,7 @@ import { Observable, of as observableOf } from 'rxjs';
 
 import { DomSanitizer } from '@angular/platform-browser';
 
-import { RouteService } from '../../../../core/services/route.service';  
+import { RouteService } from '../../../../core/services/route.service';
 import { ConfigurationDataService } from '../../../../core/data/configuration-data.service';
 import { Router } from '@angular/router';
 
@@ -62,37 +62,37 @@ export class UntypedItemComponent extends ItemComponent {
   public getSelectedCcLicense(ccLicense: String): String {
     if ( ccLicense.startsWith("http://creativecommons.org/licenses/by/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-by.png';
+      return '../../../../assets/images/cc_licenses/cc-by.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-sa/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-by-sa.png';
+      return '../../../../assets/images/cc_licenses/cc-by-sa.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nd/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-by-nd.png';
+      return '../../../../assets/images/cc_licenses/cc-by-nd.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nc/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-by-nc.png';
+      return '../../../../assets/images/cc_licenses/cc-by-nc.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nc-sa/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-by-nc-sa.png';
+      return '../../../../assets/images/cc_licenses/cc-by-nc-sa.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nc-nd/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-by-nc-nd.png';
+      return '../../../../assets/images/cc_licenses/cc-by-nc-nd.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/publicdomain/zero/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-zero.png';
+      return '../../../../assets/images/cc_licenses/cc-zero.svg';
     } else if ( ccLicense.startsWith("http://creativecommons.org/publicdomain/mark/") )
     {
-      return '../../../../assets/images/cc_licenses/cc-mark.png';
+      return '../../../../assets/images/cc_licenses/cc-mark.svg';
     } else
     {
-      return '../../../../assets/images/cc_licenses/cc-generic.png';
+      return '../../../../assets/images/cc_licenses/cc-generic.svg';
     }
   }
 
   public getHandle(values: String[]): String {
   for(var index in values)
-    { 
+    {
       if (values[index].includes("https://hdl.handle.net/") ){
         return  values[index].replace("https://hdl.handle.net/", "");
       }
