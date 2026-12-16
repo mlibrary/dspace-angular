@@ -122,7 +122,7 @@ const overrideWithEnvironment = (config: Config, key: string = '') => {
   for (const property in config) {
     const variable = `${key}${isNotEmpty(key) ? '_' : ''}${property.toUpperCase()}`;
     const innerConfig = config[property];
-    if (isNotEmpty(innerConfig)) {
+    if (isNotEmpty(innerConfig) || typeof innerConfig === 'string') {
       if (typeof innerConfig === 'object') {
         overrideWithEnvironment(innerConfig, variable);
       } else {

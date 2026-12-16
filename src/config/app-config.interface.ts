@@ -26,6 +26,9 @@ import { DiscoverySortConfig } from './discovery-sort.config';
 interface AppConfig extends Config {
   ui: UIServerConfig;
   rest: ServerConfig;
+  metrics: {
+    endpoint: string;
+  };
   production: boolean;
   cache: CacheConfig;
   auth?: AuthConfig;

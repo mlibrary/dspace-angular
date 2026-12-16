@@ -27,6 +27,11 @@ rest:
   # NOTE: Space is capitalized because 'namespace' is a reserved string in TypeScript
   nameSpace: /server
 
+# Browser performance metrics are disabled when endpoint is empty.
+# Configure a browser-accessible HTTPS URL or same-origin path when enabled.
+metrics:
+  endpoint: ''
+
 # Caching settings
 cache:
   # NOTE: how long should objects be cached for by default

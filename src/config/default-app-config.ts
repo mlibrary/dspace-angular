@@ -58,6 +58,10 @@ export class DefaultAppConfig implements AppConfig {
     nameSpace: '/',
   };
 
+  metrics = {
+    endpoint: '',
+  };
+
   actuators: ActuatorsConfig = {
     endpointPath: '/actuator/health'
   };

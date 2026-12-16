@@ -1,6 +1,7 @@
 import { Injectable, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { interval, Subscription } from 'rxjs';
+import { APP_CONFIG, AppConfig } from '../config/app-config.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -8,9 +9,12 @@ import { interval, Subscription } from 'rxjs';
 export class MetricsService implements OnDestroy {
   private intervalSubscription?: Subscription;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: unknown,
+    @Inject(APP_CONFIG) private appConfig: AppConfig,
+  ) {
     // Start collecting metrics only if in a browser environment
-    if (isPlatformBrowser(this.platformId)) {
+    if (isPlatformBrowser(this.platformId) && this.appConfig.metrics?.endpoint?.trim()) {
       this.startPeriodicMetricsCollection();
     }
   }
@@ -22,6 +26,9 @@ export class MetricsService implements OnDestroy {
   }
 
   public collectAndSendMetrics(): void {
+    if (!this.appConfig.metrics?.endpoint?.trim()) {
+      return;
+    }
     const metrics = this.collectPerformanceMetrics();
     if (metrics) {
       this.sendMetricsToBackend(metrics);
@@ -40,7 +47,7 @@ export class MetricsService implements OnDestroy {
   }
 
   private sendMetricsToBackend(metrics: any): void {
-    fetch('http://metrics-service:3000/metrics', {  // Use the appropriate service endpoint
+    fetch(this.appConfig.metrics.endpoint.trim(), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
