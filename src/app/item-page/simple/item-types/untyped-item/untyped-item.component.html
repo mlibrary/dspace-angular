@@ -94,7 +94,7 @@
         <span *ngIf="uri.includes(this.handlePrefix)" >
           <h2 _ngcontent-dspace-angular-c161="" class="simple-view-element-header ng-star-inserted">Handle</h2>
           <span><a href="{{uri}}">{{uri}}</a></span>
-        </span>                
+        </span>
         <span *ngIf="!last"></span>
           <p></p>
         </span>
@@ -107,7 +107,7 @@
         <span *ngIf="!uri.includes(this.handlePrefix)" >
           <h2 _ngcontent-dspace-angular-c161="" class="simple-view-element-header ng-star-inserted">Other identifiers</h2>
           <span><a href="{{uri}}">{{uri}}</a></span>
-        </span>                
+        </span>
         <span *ngIf="!last"></span>
           <p></p>
         </span>
@@ -123,7 +123,7 @@
 
           <span *ngIf="doi.includes('http')" ><a href="{{doi}}">{{doi}}</a></span>
           <span *ngIf="!doi.includes('http')" ><a href="http://dx.doi.org/{{doi}}">http://dx.doi.org/{{doi}}</a></span>
-        </span>                
+        </span>
         <span *ngIf="!last"></span>
           <p></p>
         </span>
@@ -135,7 +135,7 @@
           <h2 _ngcontent-dspace-angular-c161="" class="simple-view-element-header ng-star-inserted">Other DOIs</h2>
           <span *ngIf="doi.includes('http')" ><a href="{{doi}}">{{doi}}</a></span>
           <span *ngIf="!doi.includes('http')" ><a href="http://dx.doi.org/{{doi}}">http://dx.doi.org/{{doi}}</a></span>
-    </span>                
+    </span>
     <span *ngIf="!last"></span>
       <p></p>
     </span>
@@ -451,7 +451,7 @@
     <ds-generic-item-page-field [item]="object"
        [fields]="['dc.relation.ispartofseries']"
        [label]="'Series/Report no.'">
-    </ds-generic-item-page-field>    
+    </ds-generic-item-page-field>
 
     <ds-generic-item-page-field [item]="object"
        [fields]="['dc.subject']"
@@ -479,7 +479,7 @@
 <!-- Call this to create the trustedUrl -->
 {{getVideoUrl(video)}}
 <iframe id="kaltura_player_1712258806"  [src]="trustedUrl" width="400" height="500" allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" frameborder="0"></iframe>
-      
+
         <span *ngIf="!last"></span>
           <p></p>
         </span>
@@ -514,18 +514,19 @@
 
    <ds-item-page-collections [item]="object"></ds-item-page-collections>
 
-   <div *ngIf="object.hasMetadata('dc.rights.uri')" [id]="object.id" style="display: flex; align-items: center;">
-     <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener" style="display:flex; align-items:center; text-decoration: none;">
-       <img 
-         style="width:8em; height:5em; padding: 20px 0px;" 
-         alt="cc-logo" 
+    <div *ngIf="object.hasMetadata('dc.rights.uri')" [id]="object.id" class="cc-license">
+    <a class="cc-license__link"
+     [href]="object.firstMetadataValue('dc.rights.uri')"
+     target="_blank" rel="noopener noreferrer">
+    <img class="cc-license__badge"
          [src]="getSelectedCcLicense(object.firstMetadataValue('dc.rights.uri'))"
-       />
-     </a>
-       <span style="margin-left: 1em; color: inherit;">
-         {{ object.firstMetadataValue('dc.rights') }}
-       </span>
-   </div>
+         alt="cc-logo" />
+    </a>
+    <span class="cc-license__text">
+        {{ object.firstMetadataValue('dc.rights') }}
+    </span>
+    </div>
+
 
 <!--
     <div *ngIf="object.hasMetadata('dc.identifier.doi')" [id]="object.id">
@@ -554,7 +555,7 @@
       If you are unable to use this deposit in its current form, you can request accessibility remediation through our <a href="https://teamdynamix.umich.edu/TDClient/88/Portal/Requests/TicketRequests/NewForm?ID=7Az64AR5TqI_&RequestorType=Service" target="_blank">contact form</a>.
       </div>
     </div>
-  
+
   <ng-template #notBentleyParagraph>
 
     <div>
