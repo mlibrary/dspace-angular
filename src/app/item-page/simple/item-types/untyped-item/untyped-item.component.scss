@@ -4,25 +4,16 @@
 
 /* rewrite for new creative commons license icons */
 
-/* .cc-license {
-  display: flex;
-  align-items: center;
-  gap: 1em;
-} */
+.cc-license__badge {
+width: 9em;
+height: auto;
+padding: 15px 0;
+}
+
 
 .cc-license__link {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
+    display: inline-block;
+    align-items: center;
+    text-decoration: none;
+    padding-right: 0.5em;
 }
-
-.cc-license__badge {
-  width:8em;
-  height:5em;
-  padding: 20px 0;
-}
-
-/* .cc-license__text {
-  color: inherit;
-}
- */
