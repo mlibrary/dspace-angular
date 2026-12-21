@@ -60,41 +60,32 @@ export class UntypedItemComponent extends ItemComponent {
   }
 
   public getSelectedCcLicense(ccLicense: String): String {
-    if ( ccLicense.startsWith("http://creativecommons.org/licenses/by/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-by.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-sa/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-by-sa.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nd/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-by-nd.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nc/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-by-nc.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nc-sa/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-by-nc-sa.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/licenses/by-nc-nd/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-by-nc-nd.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/publicdomain/zero/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-zero.svg';
-    } else if ( ccLicense.startsWith("http://creativecommons.org/publicdomain/mark/") )
-    {
-      return '../../../../assets/images/cc_licenses/cc-mark.svg';
-    } else
-    {
-      return '../../../../assets/images/cc_licenses/cc-generic.svg';
+    if ( ccLicense.startsWith('https://creativecommons.org/licenses/by/') ) {
+      return '../../../../assets/images/cc_licenses/cc-by.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/licenses/by-sa/') ) {
+      return '../../../../assets/images/cc_licenses/cc-by-sa.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/licenses/by-nd/') ) {
+      return '../../../../assets/images/cc_licenses/cc-by-nd.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/licenses/by-nc/') ) {
+      return '../../../../assets/images/cc_licenses/cc-by-nc.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/licenses/by-nc-sa/') ) {
+      return '../../../../assets/images/cc_licenses/cc-by-nc-sa.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/licenses/by-nc-nd/') ) {
+      return '../../../../assets/images/cc_licenses/cc-by-nc-nd.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/publicdomain/zero/') ) {
+      return '../../../../assets/images/cc_licenses/cc-zero.png';
+    } else if ( ccLicense.startsWith('https://creativecommons.org/publicdomain/mark/') ) {
+      return '../../../../assets/images/cc_licenses/cc-mark.png';
+    } else {
+      return '../../../../assets/images/cc_licenses/cc-generic.png';
     }
   }
 
   public getHandle(values: String[]): String {
   for(var index in values)
     {
-      if (values[index].includes("https://hdl.handle.net/") ){
-        return  values[index].replace("https://hdl.handle.net/", "");
+      if (values[index].includes('https://hdl.handle.net/') ) {
+        return  values[index].replace('https://hdl.handle.net/', '');
       }
     }
   }
@@ -137,14 +128,14 @@ export class UntypedItemComponent extends ItemComponent {
   // Explains how to do this.
   //https://www.google.com/search?q=iframe+angular&sca_esv=3acf9be9fedf7d41&sca_upv=1&rlz=1C5GCEM_enUS944US945&ei=hw8UZp7gBIG4wN4P4q-F0A0&ved=0ahUKEwjev7vP-bKFAxUBHNAFHeJXAdoQ4dUDCBE&uact=5&oq=iframe+angular&gs_lp=Egxnd3Mtd2l6LXNlcnAiDmlmcmFtZSBhbmd1bGFyMgsQABiABBiKBRiRAjIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeSIYrUIkMWMgmcAF4AJABAJgBeKAB9gmqAQQxMS40uAEDyAEA-AEBmAIPoALzCcICChAAGEcY1gQYsAPCAg4QABiABBiKBRixAxiDAcICCxAAGIAEGLEDGIMBwgIOEC4YgAQYigUYsQMYgwHCAhEQLhiABBixAxiDARjHARjRA8ICCxAuGIMBGLEDGIAEwgIOEC4YgAQYsQMYxwEY0QPCAgUQLhiABMICCxAuGIAEGMcBGK8BwgIOEAAYgAQYigUYkQIYsQPCAgoQABiABBiKBRhDwgINEAAYgAQYigUYQxixA8ICCBAAGIAEGLEDmAMAiAYBkAYIkgcEMTEuNKAHsWU&sclient=gws-wiz-serp#fpstate=ive&vld=cid:a23e759d,vid:VCJ45dH0aOs,st:0
   public getVideoUrl(value: String) {
-    let url = "https://cdnapisec.kaltura.com/p/" + this.getParent(value) + "/sp/" + this.getSubParent(value) + "/embedIframeJs/uiconf_id/" + this.getUiConf(value) + "/partner_id/" + this.getParent(value) + "?iframeembed=true&playerId=kaltura_player_1712258806&entry_id=" + this.getEntryId(value);
+    let url = 'https://cdnapisec.kaltura.com/p/' + this.getParent(value) + '/sp/' + this.getSubParent(value) + "/embedIframeJs/uiconf_id/" + this.getUiConf(value) + "/partner_id/" + this.getParent(value) + "?iframeembed=true&playerId=kaltura_player_1712258806&entry_id=" + this.getEntryId(value);
     this.trustedUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
   //  This is used for the altmetrics and dimensions icon.
   public getDoi(doi: String): String {
-    doi.replace("http://dx.doi.org/", "");
     doi.replace("https://dx.doi.org/", "");
+    doi.replace("httpss://dx.doi.org/", "");
    return doi;
   }
 
