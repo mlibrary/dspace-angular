@@ -4,11 +4,11 @@
 
 /* rewrite for new creative commons license icons */
 
-.cc-license {
+/* .cc-license {
   display: flex;
   align-items: center;
   gap: 1em;
-}
+} */
 
 .cc-license__link {
   display: flex;
@@ -17,14 +17,12 @@
 }
 
 .cc-license__badge {
-  box-sizing: content-box;  // keeps the padding outside the 87.5px height
-  width: 140px;
-  height: 87.5px;
+  width:8em;
+  height:5em;
   padding: 20px 0;
-  object-fit: contain;
-  flex-shrink: 0;
 }
 
-.cc-license__text {
+/* .cc-license__text {
   color: inherit;
 }
+ */
