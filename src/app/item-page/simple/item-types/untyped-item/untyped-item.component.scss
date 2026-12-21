@@ -3,13 +3,16 @@
 .simple-view-element-header {margin-top: 1.5rem;}
 
 /* rewrite for new creative commons license icons */
-
-.cc-license__badge {
-width: 9em;
-height: auto;
-padding: 15px 0;
+.cc-license {
+  padding-bottom: 30px;
+  padding-top: 10px;
 }
 
+.cc-license__badge {
+  width: 9em;
+  height: auto;
+
+}
 
 .cc-license__link {
     display: inline-block;
