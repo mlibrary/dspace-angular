@@ -1,3 +1,21 @@
 @import '../../../../../styles/variables.scss';
 
 .simple-view-element-header {margin-top: 1.5rem;}
+
+/* rewrite for new creative commons license badges; text label wraps around badge on mobile */
+.cc-license {
+  padding-bottom: 30px;
+  padding-top: 15px;
+}
+
+.cc-license__badge {
+  width: 9em;
+  height: auto;
+}
+
+.cc-license__link {
+  display: inline-block;
+  align-items: center;
+  text-decoration: none;
+  padding-right: 0.5em;
+}
